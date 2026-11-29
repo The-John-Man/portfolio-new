@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 
 interface DrawerProps {
   isOpen: boolean;
@@ -15,6 +16,7 @@ const projectData: Record<
     description: string;
     specs: Array<{ label: string; value: string }>;
     details: string[];
+    link?: string;
   }
 > = {
   about: {
@@ -48,6 +50,7 @@ const projectData: Record<
       "Programmed optimal recursive solution (2ⁿ-1 moves)",
       "Demonstrates parallel-motion linkage and mechatronic integration",
     ],
+    link: "/projects/hanoi",
   },
   arm: {
     title: "Wren 6-DOF Robot Arm",
@@ -64,6 +67,7 @@ const projectData: Record<
       "Integrated camera mount for vision applications",
       "ISO standard fasteners throughout",
     ],
+    link: "/projects/wren",
   },
   argus: {
     title: "ARGUS Target-Tracking Drone",
@@ -75,12 +79,13 @@ const projectData: Record<
       { label: "Compute", value: "Raspberry Pi 5 + OAK-D Lite" },
     ],
     details: [
-      "927g ready-to-fly weight with 4S 4500mAh battery",
+      "927g ready-to-fly weight (some weights est.)",
       "OAK-D Lite stereo depth camera for 3D perception",
       "MicoAir743 V2 flight controller with ELRS receiver",
       "TF-Luna rangefinder for precision altitude hold",
       "~12 minute flight time at walking pace",
     ],
+    link: "/projects/argus",
   },
   contact: {
     title: "Get in Touch",
@@ -196,6 +201,18 @@ export default function Drawer({ isOpen, onClose, projectId }: DrawerProps) {
                 ))}
               </ul>
             </div>
+
+            {project.link && (
+              <div className="pt-6">
+                <Link
+                  href={project.link}
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-teal hover:bg-teal-dark transition-colors rounded-lg font-mono"
+                  onClick={onClose}
+                >
+                  View Full Project →
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -12,30 +12,35 @@ const projects = [
     number: "01",
     title: "About",
     description: "Mechatronics Engineering student",
+    path: null,
   },
   {
     id: "hanoi",
     number: "02",
     title: "Tower of Hanoi Gantry",
     description: "VEX IQ robot with four-bar lift mechanism",
+    path: "/projects/hanoi",
   },
   {
     id: "arm",
     number: "03",
     title: "Wren 6-DOF Robot Arm",
     description: "Custom robotic arm with inverse kinematics",
+    path: "/projects/wren",
   },
   {
     id: "argus",
     number: "04",
     title: "ARGUS Tracking Drone",
     description: "Autonomous target-tracking quadcopter",
+    path: "/projects/argus",
   },
   {
     id: "contact",
     number: "05",
     title: "Get in Touch",
     description: "Connect with me",
+    path: null,
   },
 ];
 
